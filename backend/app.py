@@ -9,8 +9,9 @@ import requests
 from .routes.auth import auth_bp
 from livereload import Server
 from .routes.poll import poll_bp
+from dotenv import load_dotenv
 
-
+load_dotenv()
 
 migrate = Migrate()
 
@@ -35,11 +36,20 @@ def create_app():
     # Configuration
     basedir = os.path.abspath(os.path.dirname(__file__))
     db_path = os.path.join(basedir, '..', 'database', 'accident.db')
+    
+    # ⚠️ SECURITY: Session configuration
     app.config.update(
         SQLALCHEMY_DATABASE_URI=f'sqlite:///{db_path}',
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
         UPLOAD_FOLDER=os.path.join(basedir, 'static', 'videos'),
-        MAX_CONTENT_LENGTH=16 * 1024 * 1024  # 16MB upload limit
+        MAX_CONTENT_LENGTH=16 * 1024 * 1024,  # 16MB upload limit
+        
+        # ⚠️ CRITICAL: Session security settings
+        SECRET_KEY=os.getenv('SECRET_KEY', 'dev-key-change-in-production'),  # Use env variable
+        SESSION_COOKIE_SECURE=os.getenv('FLASK_ENV') == 'production',  # HTTPS only in production
+        SESSION_COOKIE_HTTPONLY=True,  # Prevent JavaScript access to session cookie
+        SESSION_COOKIE_SAMESITE='Lax',  # CSRF protection
+        PERMANENT_SESSION_LIFETIME=86400  # 24 hours
     )
     
     # Initialize database

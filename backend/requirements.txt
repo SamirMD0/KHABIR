@@ -1,0 +1,40 @@
+# Core Web Framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.5
+Flask-Login==0.6.3
+Werkzeug==3.0.1
+
+# Database
+SQLAlchemy==2.0.23
+Alembic==1.13.1
+
+# Computer Vision & Object Detection
+opencv-python==4.8.1.78
+opencv-contrib-python==4.8.1.78
+Pillow==10.1.0
+
+# ML & Vector Search
+numpy==1.24.3
+scikit-learn==1.3.2
+sentence-transformers==2.2.2
+faiss-cpu==1.7.4
+
+# Object Detection & Image Classification
+ultralytics==8.0.217
+roboflow==1.1.23
+
+# Geometry & Color Processing
+Shapely==2.0.2
+webcolors==1.13
+
+# LLM & NLP
+ollama==0.1.27
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+
+# Development
+python-livereload==3.0.1
