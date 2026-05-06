@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accident Analysis Result | KHABIR</title>
+
+  <!-- Bootstrap and Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid px-4">
+    
+    <!-- Brand -->
+    <a class="navbar-brand me-5" href="/">
+      <img src="/static/icons/LOGO.png" alt="KHABIR Logo" class="d-inline-block align-top" style="height: 80px;">
+    </a>
+
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content collapsible -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <div class="d-flex flex-wrap gap-2 mt-3 mt-lg-0">
+        <a href="/" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i> Home
+        </a>
+        <a href="#" class="btn btn-outline-primary" id="loginBtn">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Login
+        </a>
+        <a href="/api/dashboard/admin" class="btn btn-outline-warning d-none" id="dashboardBtn">
+          <i class="bi bi-speedometer2 me-1"></i> Dashboard
+        </a>
+        <a href="#" class="btn btn-outline-danger d-none" id="logoutBtn">
+          <i class="bi bi-box-arrow-left me-1"></i> Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Main Content -->
+<main class="container mt-5 pt-5">
+
+  <!-- Header -->
+  <header class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-light">
+      <i class="bi bi-car-front-fill me-2"></i>Accident Analysis Result
+    </h1>
+    <p class="text-muted">AI-powered reconstruction and analysis</p>
+    <div class="d-flex justify-content-center gap-2">
+      <span class="badge bg-secondary">Case #{{ case.id }}</span>
+      <span class="badge bg-{% if case.status == 'analyzed' %}success{% else %}warning{% endif %}">
+        {{ case.status | capitalize }}
+      </span>
+    </div>
+  </header>
+
+  {% if case.annotated_image %}
+  <section class="mb-5">
+    <h4><i class="bi bi-vector-pen me-2"></i>Annotated Image</h4>
+    <div class="media-container mb-3">
+      <img src="{{ url_for('static', filename=case.annotated_image) }}" class="img-fluid rounded" alt="Annotated">
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- AI Analysis Summary -->
+  <section class="card card-modern p-4 mb-5">
+    <h4 class="mb-3"><i class="bi bi-robot me-2"></i>AI Findings</h4>
+    {% if case.analysis_result %}
+    <div class="bg-dark p-3 rounded mb-3 text-white">
+      {{ case.analysis_result | safe }}
+    </div>
+
+    {% if case.detection_summary %}
+    <h5 class="mt-4 mb-2"><i class="bi bi-bounding-box me-2"></i>Detected Objects</h5>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% for obj in case.detection_summary.split(', ') %}
+        <span class="badge bg-secondary">{{ obj }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if case.analysis_context and case.analysis_context.vehicle_colors %}
+    <h5 class="mt-4 mb-2"><i class="bi bi-car-front me-2"></i>Vehicle Details</h5>
+    <ul class="list-group">
+      {% for v in case.analysis_context.vehicle_colors %}
+      <li class="list-group-item bg-dark text-white d-flex justify-content-between">
+        <div>{{ v.type | capitalize }} - {{ v.color | capitalize }}</div>
+        <span class="badge {% if v.damage_status == 'damaged' %}bg-danger{% else %}bg-success{% endif %}">
+          {{ v.damage_status | capitalize }}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% else %}
+      <div class="alert alert-info"><i class="bi bi-hourglass-split me-2"></i> Analysis in progress...</div>
+    {% endif %}
+  </section>
+
+{% if case.cross_analysis_result %}
+<section class="card card-modern p-4 mb-5">
+  <h4 class="mb-3">
+    <i class="bi bi-chat-square-text me-2"></i>Cross-User AI Assessment
+  </h4>
+
+  {% if "contradict" in case.cross_analysis_result.lower() or "disagree" in case.cross_analysis_result.lower() %}
+    <div class="alert alert-danger d-flex align-items-center gap-2 mb-3" role="alert">
+      <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+      <div>
+        <strong>⚠️ Contradiction Detected:</strong> The AI identified conflicting information between users' statements.
+        Please review both perspectives for clarity.
+      </div>
+    </div>
+  {% elif "agree" in case.cross_analysis_result.lower() %}
+    <div class="alert alert-success d-flex align-items-center gap-2 mb-3" role="alert">
+      <i class="bi bi-check-circle-fill fs-4"></i>
+      <div>
+        <strong>✅ Agreement Detected:</strong> The AI found consistency across user accounts for this case.
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="bg-dark text-white p-3 rounded">
+    <p><strong>Summary of All Perspectives:</strong></p>
+    <p>{{ case.cross_analysis_result | safe }}</p>
+  </div>
+</section>
+{% endif %}
+
+
+
+
+
+  <!-- Similar Cases -->
+  {% if similar_cases %}
+  <section class="mb-5">
+    <h4><i class="bi bi-diagram-3 me-2"></i>Similar Cases</h4>
+    <div class="row g-3">
+      {% for sim in similar_cases %}
+      <div class="col-md-6">
+        <div class="card card-modern h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <div>
+                <a href="{{ url_for('result.view_result', case_id=sim.case_id) }}" class="text-white text-decoration-none">
+                  <h5>Case #{{ sim.case_id }}</h5>
+                </a>
+                <p class="text-muted small">{{ sim.summary }}</p>
+              </div>
+              <span class="badge bg-primary">{{ '%.0f'|format(sim.score * 100) }}% match</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if same_image_cases %}
+<section class="mb-5">
+  <h4><i class="bi bi-people me-2"></i>Other Users for This Image</h4>
+  <div class="row g-3">
+    {% for other in same_image_cases %}
+    <div class="col-md-6">
+      <div class="card card-modern h-100">
+        <div class="card-body">
+          <h5>Case #{{ other.id }}</h5>
+          <p class="text-muted">
+            <i class="bi bi-person-lines-fill me-1"></i>
+            Role: {{ other.user_role | capitalize }}<br>
+            <i class="bi bi-car-front me-1"></i>
+            Vehicle: {{ other.vehicle_color | capitalize }} {{ other.vehicle_type | capitalize }}
+          </p>
+          {% if other.analysis_result %}
+          <p class="small">{{ other.analysis_result[:200] }}...</p>
+          {% else %}
+          <p class="text-warning small">Analysis pending.</p>
+          {% endif %}
+          <a href="{{ url_for('result.view_result', case_id=other.id) }}" class="btn btn-outline-light mt-2">
+            <i class="bi bi-eye me-1"></i> View Their Perspective
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+
+  <!-- Chat Assistant -->
+  <section class="mb-5">
+    <h4><i class="bi bi-chat-left-text me-2"></i>Ask the AI Analyst</h4>
+    <div class="chat-message bg-dark text-white p-3 rounded mb-2" id="chat-box">
+      <em>Hello! I’m your AI assistant. Ask me anything about this case.</em>
+    </div>
+    <div class="input-group">
+      <input type="text" id="user-input" class="form-control" placeholder="Ask your question..." />
+      <button id="send-button" class="btn btn-danger"><i class="bi bi-send-fill"></i></button>
+    </div>
+  </section>
+</main>
+
+<!-- Hidden -->
+<div id="chat-container" data-case-id="{{ case.id }}" class="d-none"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const caseId = document.getElementById('chat-container')?.dataset.caseId;
+      const chatBox = document.getElementById('chat-box');
+      const userInput = document.getElementById('user-input');
+      const sendButton = document.getElementById('send-button');
+      const generateBtn = document.getElementById('generateVideoBtn');
+      const spinner = document.getElementById('videoSpinner');
+      const preview = document.getElementById('videoPreview');
+
+      // Check login state (matching index.html)
+      function checkLoginState() {
+        if (localStorage.getItem('isAdmin') !== null) {
+          document.getElementById('loginBtn').classList.add('d-none');
+          document.getElementById('logoutBtn').classList.remove('d-none');
+          if (localStorage.getItem('isAdmin') === 'true') {
+            document.getElementById('dashboardBtn').classList.remove('d-none');
+          }
+        }
+      }
+      
+      checkLoginState();
+
+      // Logout handler (matching index.html)
+      document.getElementById('logoutBtn')?.addEventListener('click', () => {
+        localStorage.removeItem('isAdmin');
+        window.location.reload();
+      });
+
+      // Initialize chat with welcome message
+      addAIMessage("Hello! I'm your AI accident analyst. Ask me anything about this case.");
+
+      // Send message function
+      async function sendMessage() {
+        const message = userInput.value.trim();
+        if (!message) return;
+        
+        addUserMessage(message);
+        userInput.value = '';
+        sendButton.disabled = true;
+        const loadingId = addLoadingMessage();
+        
+        try {
+          const response = await fetch(`/api/chat/${caseId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message })
+          });
+          
+          const data = await response.json();
+          removeLoadingMessage(loadingId);
+          addAIMessage(data.reply || "I couldn't process that request. Please try again.");
+        } catch (error) {
+          removeLoadingMessage(loadingId);
+          addAIMessage("Sorry, I'm having trouble connecting. Please try again later.");
+        } finally {
+          sendButton.disabled = false;
+          userInput.focus();
+        }
+      }
+
+      // Chat UI functions (matching index.html style)
+      function addUserMessage(message) {
+        const div = document.createElement('div');
+        div.className = 'chat-message chat-user';
+        div.innerHTML = `<strong>You:</strong> ${escapeHtml(message)}`;
+        chatBox.appendChild(div);
+        scrollChatToBottom();
+      }
+
+      function addAIMessage(message) {
+        const div = document.createElement('div');
+        div.className = 'chat-message chat-bot';
+        div.innerHTML = `<strong>AI:</strong> ${escapeHtml(message)}`;
+        chatBox.appendChild(div);
+        scrollChatToBottom();
+      }
+
+      function addLoadingMessage() {
+        const id = 'loading-' + Date.now();
+        const div = document.createElement('div');
+        div.id = id;
+        div.className = 'chat-message chat-bot';
+        div.innerHTML = `<strong>AI:</strong> <em>Analyzing your question...</em>`;
+        chatBox.appendChild(div);
+        scrollChatToBottom();
+        return id;
+      }
+
+      function removeLoadingMessage(id) {
+        const element = document.getElementById(id);
+        if (element) element.remove();
+      }
+
+      function scrollChatToBottom() {
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Event listeners
+      userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+      });
+      
+      sendButton.addEventListener('click', sendMessage);
+
+      // Video generation handler
+      if (generateBtn) {
+        generateBtn.addEventListener('click', async () => {
+          generateBtn.disabled = true;
+          spinner.classList.remove('d-none');
+          preview.classList.add('d-none');
+          preview.innerHTML = '';
+
+          try {
+            const response = await fetch(`/api/generate-simulation-video/${caseId}`, {
+              method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success && data.video_path) {
+              preview.innerHTML = `
+                <div class="media-container">
+                  <video controls class="w-100">
+                    <source src="/static/${data.video_path}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                <div class="text-center mt-3">
+                  <a href="/static/${data.video_path}" download 
+                     class="btn btn-outline-primary">
+                    <i class="bi bi-download me-2"></i>Download Video
+                  </a>
+                </div>
+              `;
+              preview.classList.remove('d-none');
+              addAIMessage("I've generated a simulation video for this accident. You can view it above.");
+            } else {
+              preview.innerHTML = `
+                <div class="alert alert-danger">
+                  ${data.error || 'Failed to generate video. Please try again.'}
+                </div>
+              `;
+              preview.classList.remove('d-none');
+            }
+          } catch (error) {
+            preview.innerHTML = `
+              <div class="alert alert-danger">
+                Error: ${error.message || 'Failed to connect to server'}
+              </div>
+            `;
+            preview.classList.remove('d-none');
+          } finally {
+            spinner.classList.add('d-none');
+            generateBtn.disabled = false;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

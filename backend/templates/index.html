@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+  <title>Car Accident AI Simulator</title>
+  <!-- Modern CSS approach with CSS variables -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid px-4">
+
+    <!-- Logo and Brand - Larger and left-aligned -->
+    <a class="navbar-brand me-5 " href="/" >
+      <img src="/static/icons/LOGO.png" alt="KHABIR Logo" class="d-inline-block align-top" style="height: 120px; width: auto; transition: all 0.3s ease;">
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">  <!-- Changed from mx-auto to me-auto for left alignment -->
+        <li class="nav-item mx-2"><a class="nav-link text-white fw-medium position-relative px-2" href="#">About
+          <span class="position-absolute bottom-0 start-50 translate-middle-x bg-white" style="height: 2px; width: 0; transition: width 0.3s ease;"></span>
+        </a></li>
+        <li class="nav-item mx-2"><a class="nav-link text-white fw-medium position-relative px-2" href="#">Products
+          <span class="position-absolute bottom-0 start-50 translate-middle-x bg-white" style="height: 2px; width: 0; transition: width 0.3s ease;"></span>
+        </a></li>
+        <li class="nav-item mx-2"><a class="nav-link text-white fw-medium position-relative px-2" href="#">Services
+          <span class="position-absolute bottom-0 start-50 translate-middle-x bg-white" style="height: 2px; width: 0; transition: width 0.3s ease;"></span>
+        </a></li>
+        <li class="nav-item mx-2"><a class="nav-link text-white fw-medium position-relative px-2" href="#">Contact
+          <span class="position-absolute bottom-0 start-50 translate-middle-x bg-white" style="height: 2px; width: 0; transition: width 0.3s ease;"></span>
+        </a></li>
+      </ul>
+
+      <!-- Search and Action Buttons -->
+      <div class="d-flex align-items-center">
+        <a class="nav-link text-white mx-3" href="#" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Search">
+          <i class="fas fa-search fa-lg"></i>
+        </a>
+        <div class="vr bg-white mx-2" style="height: 24px; opacity: 0.3;"></div>
+        <a href="#" class="btn btn-outline-light btn-sm me-2 px-3" id="loginBtn">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Login
+        </a>
+        <a href="/api/dashboard/admin" class="btn btn-light btn-sm me-2 px-3 d-none" id="dashboardBtn">
+          <i class="bi bi-speedometer2 me-1"></i> Dashboard
+        </a>
+        <a href="#" class="btn btn-outline-danger btn-sm px-3 d-none" id="logoutBtn">
+          <i class="bi bi-box-arrow-left me-1"></i> Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero section -->
+<section class="hero position-relative">
+  <div class="hero-overlay"></div>
+  <img src="/static/img/crash1.jpg" alt="Car accident scene" class="hero-image">
+  <div class="hero-content">
+    <div class="container text-start">  <!-- Changed to text-start for left alignment -->
+      <h1 class="display-3 fw-bold mb-4" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">KHABIR</h1>
+      <p class="lead mb-5 fs-4" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.8);">Advanced AI-powered accident analysis and simulation</p>
+      <button class="btn btn-primary btn-lg px-5 py-3 pulse-animation" id="startAnalysisBtn" style="background-color: red;">
+        <i class="bi bi-play-circle-fill me-2"></i> Start Analysis
+      </button>
+    </div>
+  </div>
+</section>
+
+  <!-- Main content section -->
+  <main class="container my-5">
+
+   <!-- Updated Features Section -->
+<section class="container my-5">
+  
+  <!-- Row 1: Text | Image -->
+ <div class="row align-items-center mb-5" style="background-color: black;">
+  <!-- Left: AI Analysis Panel -->
+  <div class="col-md-6 ">
+     <h3 class="h4 mb-3">AI Analysis</h3>
+      <p class="text-muted">
+        Our advanced AI examines accident details to provide accurate assessments.
+      </p>
+  </div>
+
+  <!-- Right: Collision Detection -->
+  <div class="col-md-6 text-center">
+    <img src="/static/img/Detected.png" alt="Collision Detected" class="img-fluid" style="max-height: 500px;">
+  </div>
+</div>
+
+
+  <!-- Row 2: Image | Text -->
+  <div class="row align-items-center mb-5 flex-md-row-reverse">
+    <div class="col-md-6">
+      <h3 class="h4 mb-3">Interactive Chat</h3>
+      <p class="text-muted">
+        Natural conversation interface makes reporting easy and comprehensive.
+      </p>
+    </div>
+    <div class="col-md-6 text-center">
+      <img src="/static/img/chat-interface.png" alt="Interactive Chat" class="img-fluid" style="max-height: 1000px;">
+    </div>
+  </div>
+
+  <!-- Row 3: Text | Image -->
+<div class="row align-items-center mb-5">
+  <div class="col-md-6">
+    <h3 class="h4 mb-3">Collision Reasoning</h3>
+    <p class="text-muted">
+      Our AI goes beyond detection — it analyzes damage patterns, vehicle dynamics, and user input to determine the most likely cause of the collision. Get reliable, data-backed insights into what truly happened.
+    </p>
+  </div>
+  <div class="col-md-6 text-center">
+    <img src="/static/img/collision-reasoning.png" alt="AI Reasoning for Collision" class="img-fluid" style="max-height: 400px;">
+  </div>
+</div>
+
+
+</section>
+
+
+
+    <section class="card-modern p-4 p-md-5 mb-5">
+      <div class="text-center">
+        <h2 class="display-5 mb-3">Accident Analysis Chat</h2>
+        <p class="lead text-muted mb-4">Interact with our AI to document and analyze your accident</p>
+
+       <button class="btn btn-modern btn-modern-primary btn-lg mb-4" id="beginChatBtn" style="background-color: red;">
+  <i class="bi bi-chat-square-text-fill me-2"></i> Begin Chat
+</button>
+
+        <div id="chatContainer" class="chat-container d-none"></div>
+
+        <form id="uploadForm" class="d-none mt-4" autocomplete="off">
+          <input type="hidden" id="vehicleType">
+          <input type="hidden" id="vehicleColor">
+          <input type="hidden" id="userRole">
+          <input type="hidden" id="damageLocation">
+          <input type="hidden" id="damageDetails">
+
+          <div class="mb-4">
+            <label for="imageInput" class="form-label mb-3">Upload Accident Images</label>
+            <input class="form-control form-control-modern" type="file" name="image" id="imageInput" accept="image/*" multiple required>
+            <div class="form-text">Upload clear photos of the accident from multiple angles</div>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-modern w-100 py-3" id="submitBtn">
+            <i class="bi bi-cloud-upload-fill me-2"></i> Upload & Analyze
+          </button>
+
+          <div class="progress mt-4 d-none" id="progressBar" style="height: 12px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+          </div>
+        </form>
+
+        <div id="status" class="alert mt-4 mb-0 text-center d-none"></div>
+      </div>
+    </section>
+
+  
+  </main>
+
+  <!-- Modals with modern styling -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-modern border-0">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fs-4">
+            <i class="bi bi-person-circle me-2"></i>Login
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <div class="mb-4">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" id="username" class="form-control form-control-modern" placeholder="Enter your username">
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" class="form-control form-control-modern" placeholder="Enter your password">
+          </div>
+          <div id="loginError" class="alert alert-danger d-none">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Invalid credentials
+          </div>
+          <p class="text-muted text-center mt-3">
+            New here? <a href="#" class="text-primary" id="openSignupLink">Create an account</a>
+          </p>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-primary" id="submitLogin">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-modern border-0">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fs-4">
+            <i class="bi bi-person-plus-fill me-2"></i>Create Account
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <div class="mb-4">
+            <label for="signupUsername" class="form-label">Username</label>
+            <input type="text" id="signupUsername" class="form-control form-control-modern" placeholder="Choose a username">
+          </div>
+          <div class="mb-4">
+            <label for="signupPassword" class="form-label">Password</label>
+            <input type="password" id="signupPassword" class="form-control form-control-modern" placeholder="Create a password">
+          </div>
+          <div class="form-check form-switch mb-4">
+           
+          </div>
+          <div id="signupError" class="alert alert-danger d-none">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Signup failed
+          </div>
+          <div id="signupSuccess" class="alert alert-success d-none">
+            <i class="bi bi-check-circle-fill me-2"></i>Signup successful! You can now log in.
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-success" id="submitSignup">
+            <i class="bi bi-person-plus-fill me-1"></i> Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="webToast" class="toast bg-success text-white" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-body">
+      ✅ A new case has been uploaded!
+    </div>
+  </div>
+</div>
+
+
+
+
+  <!-- Modern footer -->
+  <footer class=" py-5 mt-5" style="background-color: black;">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+           <img src="/static/icons/LOGO.png" alt="KHABIR Logo" class="d-inline-block align-top" style="height: 300px; width: auto; transition: all 0.3s ease;">
+          <p class="text-muted">Advanced AI technology for accurate accident analysis and documentation.</p>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-white mb-4">Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-muted">Home</a></li>
+            <li class="mb-2"><a href="#" class="text-muted">Features</a></li>
+            <li class="mb-2"><a href="#" class="text-muted">Pricing</a></li>
+            <li><a href="#" class="text-muted">About</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="text-white mb-4">Legal</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-muted">Privacy</a></li>
+            <li class="mb-2"><a href="#" class="text-muted">Terms</a></li>
+            <li><a href="#" class="text-muted">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="text-white mb-4">Subscribe</h5>
+          <div class="input-group mb-3">
+            <input type="email" class="form-control form-control-modern" placeholder="Your email">
+            <button class="btn btn-primary" type="button">
+              <i class="bi bi-envelope-fill"></i>
+            </button>
+          </div>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-muted"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#" class="text-muted"><i class="bi bi-twitter-x fs-5"></i></a>
+            <a href="#" class="text-muted"><i class="bi bi-instagram fs-5"></i></a>
+            <a href="#" class="text-muted"><i class="bi bi-linkedin fs-5"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4 border-secondary">
+      <div class="text-center text-muted">
+        <p class="mb-0">&copy; 2025 Car Accident AI Simulator. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="http://localhost:35729/livereload.js?snipver=1"></script>
+
+  <script>
+  // Add scroll effect
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+  
+  // Initialize tooltips
+  document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  });
+</script>
+</body>
+</html>

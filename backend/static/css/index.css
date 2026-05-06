@@ -1,0 +1,462 @@
+/* ===== Root Variables ===== */
+:root {
+  --bg-dark: #121212;
+  --bg-darker: #0d0d0d;
+  --text-white: #ffffff;
+  --text-light: #f8f9fa;
+  --primary-blue: #0d6efd;
+  --danger-red: #dc3545;
+  --transition-base: all 0.3s ease;
+}
+
+body{
+  background-color:black;
+  color: var(--text-light);
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Base Navbar Styles ===== */
+.navbar {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--transition-base);
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Navbar Logo ===== */
+.navbar-brand {
+  margin-right: 2rem;
+  transition: var(--transition-base);
+}
+
+.navbar-brand img {
+  height: 80px;
+  width: auto;
+  transition: var(--transition-base);
+}
+
+/* ===== Navbar Links ===== */
+.navbar-nav .nav-item {
+  margin: 0 0.5rem;
+}
+
+#startAnalysisBtn {
+  background-color: red;
+  border-color: red;
+}
+
+#startAnalysisBtn:focus,
+#startAnalysisBtn:active {
+  box-shadow: none !important;
+  outline: none !important;
+  border-color: red;
+}
+
+
+
+.custom-red-outline {
+  border: 2px solid #ff3b3b;
+  color: #ff3b3b;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.custom-red-outline:hover {
+  background-color: #ff3b3b;
+  color: #fff;
+}
+.submit-btn-custom {
+  background-color: #dc3545; /* Bootstrap danger red */
+  border-color: #dc3545;
+  color: white;
+}
+
+.submit-btn-custom:hover {
+  background-color: #bb2d3b;
+  border-color: #b02a37;
+}
+
+
+.nav-link {
+  color: var(--text-white) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  position: relative;
+}
+
+.nav-link span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 0;
+  background-color: var(--text-white);
+  transition: var(--transition-base);
+}
+
+.nav-link:hover span,
+.nav-link.active span {
+  width: 70%;
+}
+
+/* ===== Action Buttons ===== */
+.navbar .btn {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: var(--transition-base);
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-light {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--bg-darker);
+}
+
+.btn-light:hover {
+  background-color: white;
+}
+
+.btn-outline-danger {
+  border-color: var(--danger-red);
+  color: var(--danger-red);
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--danger-red);
+  color: white;
+}
+
+/* ===== Search Icon ===== */
+.navbar .fa-search {
+  font-size: 1.1rem;
+  transition: var(--transition-base);
+}
+
+.navbar .fa-search:hover {
+  transform: scale(1.1);
+}
+
+/* ===== Vertical Divider ===== */
+.navbar .vr {
+  height: 24px;
+  opacity: 0.3;
+}
+
+/* ===== Scrolled State ===== */
+.navbar.scrolled {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 0.3rem 1rem;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+  z-index: 1;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 2rem;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+  margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+  font-size: 1.5rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  margin-bottom: 2.5rem;
+}
+
+/* ===== Pulse Animation ===== */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+/* Chat message container */
+.chat-message {
+    margin-bottom: 16px;
+    max-width: 85%;
+}
+
+/* Avatar styles */
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.bot-avatar {
+    background-color: #dc3545;
+    color: white;
+    margin-right: 12px;
+}
+
+.user-avatar {
+    background-color: #6c757d;
+    color: white;
+    margin-left: 12px;
+}
+
+/* Message bubble styles */
+.message-bubble {
+    border-radius: 18px;
+    padding: 12px 16px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.bot-bubble {
+    background-color: #f8f9fa;
+    border-bottom-left-radius: 4px;
+    color: #212529;
+}
+
+.user-bubble {
+    background-color: #dc3545;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* Message content styles */
+.message-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.sender-name {
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    color: #6c757d;
+}
+
+.user-bubble .sender-name {
+    color: rgba(255,255,255,0.8);
+}
+
+.message-text {
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.message-text a {
+    color: #dc3545;
+    text-decoration: underline;
+}
+
+.user-bubble .message-text a {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Timestamp */
+.message-time {
+    font-size: 0.7rem;
+    margin-top: 4px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.user-bubble .message-time {
+    color: rgba(255,255,255,0.8);
+}
+
+
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 1200px) {
+  .hero-content {
+    left: 5%;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar-brand img {
+    height: 70px;
+  }
+  
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  
+  .hero-content p {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem;
+  }
+  
+  .navbar-brand img {
+    height: 60px;
+  }
+  
+  .hero-content {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 0 1.5rem;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-content p {
+    font-size: 1.1rem;
+  }
+  
+  .navbar-collapse {
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 1rem;
+    margin-top: 0.5rem;
+    border-radius: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-content p {
+    font-size: 1rem;
+  }
+  
+  .navbar .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== Oppo A58 & Similar Narrow Devices (≤ 400px) ===== */
+@media (max-width: 400px) {
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .navbar {
+    padding: 0.3rem 0.8rem;
+  }
+
+  .navbar-brand img {
+    height: 55px;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .navbar .btn {
+  font-size: 0.85rem !important;
+  padding: 0.4rem 0.8rem !important;
+}
+
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .btn,
+  .btn-lg,
+  .btn-modern {
+    font-size: 0.95rem !important;
+    padding: 0.6rem 1.2rem !important;
+  }
+
+  .chat-container {
+    padding: 1rem;
+    font-size: 0.95rem;
+  }
+
+  .message-bubble {
+    padding: 10px 14px;
+  }
+
+  .message-text {
+    font-size: 0.95rem;
+  }
+
+  .message-time {
+    font-size: 0.7rem;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .modal-content {
+    font-size: 0.9rem;
+  }
+
+  .modal .btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .form-control {
+    font-size: 0.95rem;
+  }
+}
